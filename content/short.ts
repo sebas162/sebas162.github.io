@@ -133,7 +133,7 @@ export const shortProjects: ShortProject[] = [
     slug: 'you-ticket',
     name: 'You Ticket',
     year: '2021',
-    kind: { es: 'Caso de producto propio', en: 'Self-initiated product case' },
+    kind: { es: 'Freelance', en: 'Freelance' },
     platforms: { es: 'iOS', en: 'iOS' },
     tools: 'Figma, Adobe XD, Illustrator, Photoshop',
     title: {
@@ -164,7 +164,7 @@ export const shortProjects: ShortProject[] = [
     slug: 'app-camp',
     name: 'App Camp',
     year: '2021',
-    kind: { es: 'Caso de producto propio', en: 'Self-initiated product case' },
+    kind: { es: 'Freelance', en: 'Freelance' },
     platforms: { es: 'iOS y Android', en: 'iOS and Android' },
     tools: 'Figma, Illustrator',
     title: {

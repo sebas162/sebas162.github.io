@@ -49,6 +49,9 @@ export default async function LangLayout({
             <Link href={`/${lang}/#work`}>{tr(ui.nav.work, lang)}</Link>
             <Link href={`/${lang}/#about`}>{tr(ui.nav.about, lang)}</Link>
             <Link href={`/${lang}/#contact`}>{tr(ui.nav.contact, lang)}</Link>
+            <a className="cv-link" href={tr(ui.cvFile, lang)} download>
+              {tr(ui.nav.cv, lang)}
+            </a>
             <LangSwitch lang={lang} label={tr(ui.switchTo, lang)} />
           </nav>
         </header>

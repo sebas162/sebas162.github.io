@@ -68,24 +68,27 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {lang === 'es' ? (
             <>
               <p>
-                Soy Senior Product Designer con 8 años de experiencia liderando el diseño de plataformas digitales
-                complejas en banca y fintech, aviación, construcción e industria, y educación en salud.
+                Soy Senior Product Designer con 8 años de experiencia. Diseño productos digitales complejos de punta a
+                punta en banca, aviación, industria y salud: desde el primer mapa de flujo hasta el último estado de
+                error, en iOS, Android y web.
               </p>
               <p>
-                Me especializo en construir design systems desde cero, en arquitectura de información a gran escala y en
-                productos con IA. Trabajo de forma remota con equipos de producto y desarrollo en México y Estados
-                Unidos.
+                Trabajo de cerca con producto, desarrollo, QA y negocio. Construyo la arquitectura y el design system
+                dentro de cada flujo, no al final. Hoy diseño para la banca móvil de Compartamos y para Aeroméxico, con
+                equipos remotos en México y Estados Unidos.
               </p>
             </>
           ) : (
             <>
               <p>
-                I’m a Senior Product Designer with 8 years of experience leading the design of complex digital platforms
-                in banking and fintech, aviation, construction and industry, and health education.
+                I’m a Senior Product Designer with 8 years of experience. I design complex digital products end to end
+                in banking, aviation, industry and health: from the first flow map to the last error state, across iOS,
+                Android and web.
               </p>
               <p>
-                I specialize in building design systems from scratch, large-scale information architecture and AI
-                products. I work remotely with product and engineering teams in Mexico and the United States.
+                I work closely with product, engineering, QA and business. I build the architecture and the design
+                system inside every flow, not at the end. Today I design for Compartamos’ mobile banking app and for
+                Aeroméxico, with remote teams in Mexico and the United States.
               </p>
             </>
           )}
@@ -95,6 +98,9 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
       <section id="contact" className="contact" aria-labelledby="contact-title">
         <h2 id="contact-title">{tr(ui.contactTitle, lang)}</h2>
         <p>{tr(ui.contactBody, lang)}</p>
+        <a className="cv-button" href={tr(ui.cvFile, lang)} download>
+          {tr(ui.nav.cv, lang)} (PDF)
+        </a>
         <ul className="contact-links">
           <li>
             <a href="mailto:Juan.h.s@hotmail.com">Juan.h.s@hotmail.com</a>

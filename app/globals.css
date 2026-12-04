@@ -98,6 +98,11 @@ p {
   color: var(--ink);
 }
 
+.site-header nav a.cv-link {
+  color: var(--route);
+  font-weight: 500;
+}
+
 .site-header nav .lang {
   color: var(--ink);
   border-bottom: 1px solid var(--line);
@@ -330,6 +335,27 @@ main {
   gap: 28px;
   flex-wrap: wrap;
   font-weight: 500;
+}
+
+.cv-button {
+  display: inline-block;
+  margin-top: 28px;
+  padding: 12px 20px;
+  background: var(--ink);
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  border-radius: 6px;
+}
+
+.cv-button:hover {
+  background: var(--route);
+}
+
+.cv-button:focus-visible,
+.site-header nav a:focus-visible {
+  outline: 2px solid var(--route);
+  outline-offset: 3px;
 }
 
 /* Case page */

@@ -9,9 +9,10 @@ export const ui = {
   nav: {
     work: { es: 'Casos', en: 'Work' },
     about: { es: 'Sobre mí', en: 'About' },
-    cv: { es: 'CV', en: 'Resume' },
+    cv: { es: 'Descargar CV', en: 'Download resume' },
     contact: { es: 'Contacto', en: 'Contact' },
   },
+  cvFile: { es: '/cv/Sebastian_Hernandez_CV_ES.pdf', en: '/cv/Sebastian_Hernandez_CV_EN.pdf' },
   switchTo: { es: 'English', en: 'Español' },
   hero: {
     name: { es: 'Sebastian Hernández', en: 'Sebastian Hernández' },
