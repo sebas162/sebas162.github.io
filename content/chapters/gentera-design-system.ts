@@ -17,6 +17,10 @@ export const genteraDesignSystem: ChapterContent = {
       es: 'Con 3 equipos de banca diseñando en paralelo, mantener la consistencia es un reto constante. El banco ya tenía un design system; mi trabajo fue fortalecerlo.',
       en: 'With 3 banking squads designing in parallel, keeping consistency is a constant challenge. The bank already had a design system; my job was to strengthen it.',
     },
+    {
+      es: 'No fue una etapa aparte: cada flujo que diseñé usó el sistema y lo alimentó con componentes y patrones nuevos.',
+      en: 'It wasn’t a separate phase: every flow I designed used the system and fed it new components and patterns.',
+    },
   ],
   problem: {
     es: 'Evitar que cada equipo reinventara componentes y pantallas comunes, y alinear la forma de pedir y documentar componentes entre diseño y desarrollo.',

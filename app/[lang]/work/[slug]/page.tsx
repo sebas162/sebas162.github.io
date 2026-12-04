@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { locales, ui, tr, type Locale } from '@/content/i18n';
-import { featured } from '@/content/projects';
+import { featured, flowsOf, systemOf } from '@/content/projects';
 import Route from '../../Route';
 import { chapters } from '@/content/chapters';
 
@@ -57,12 +57,27 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
         <p>{tr(p.summary, lang)}</p>
       </section>
 
-      {p.chapters.length > 0 && (
+      {systemOf(p).length > 0 && (
+        <section className="case-section">
+          <h2>{tr(ui.case.systemTitle, lang)}</h2>
+          <p>{tr(ui.case.systemText, lang)}</p>
+          <div className="system-cards">
+            {systemOf(p).map((c) => (
+              <Link key={c.slug} href={`/${lang}/work/${p.slug}/${c.slug}/`} className="system-card">
+                <h3>{tr(c.title, lang)}</h3>
+                <p>{tr(c.line, lang)}</p>
+              </Link>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {flowsOf(p).length > 0 && (
         <section className="case-section">
           <h2>{tr(ui.case.chaptersTitle, lang)}</h2>
-          <Route chapters={p.chapters} lang={lang} />
-          <ol className="chapter-list">
-            {p.chapters.map((c) => (
+          <Route chapters={flowsOf(p)} lang={lang} />
+          <ul className="chapter-list">
+            {flowsOf(p).map((c) => (
               <li key={c.slug}>
                 <h3>
                   {chapters.some((x) => x.project === p.slug && x.slug === c.slug) ? (
@@ -74,7 +89,7 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
                 <p>{tr(c.line, lang)}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </section>
       )}
 

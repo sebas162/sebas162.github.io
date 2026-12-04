@@ -412,10 +412,6 @@ main {
   font-size: 1.05rem;
 }
 
-.chapter-list h3::before {
-  content: counter(ch) '. ';
-  color: var(--route);
-}
 
 .chapter-list p {
   color: var(--slate);
@@ -670,4 +666,34 @@ main {
   .strip {
     scroll-behavior: smooth;
   }
+}
+
+/* Transversal work: shown as a layer under all flows, not as a final step */
+.system-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.system-card {
+  display: block;
+  background: var(--surface);
+  border-radius: 16px;
+  padding: 24px;
+  text-decoration: none;
+  border-top: 3px solid var(--route);
+}
+
+.system-card h3 {
+  font-size: 1.15rem;
+}
+
+.system-card p {
+  color: var(--slate);
+  margin-top: 6px;
+}
+
+.system-card:hover h3 {
+  color: var(--route);
 }

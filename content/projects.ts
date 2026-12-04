@@ -1,6 +1,7 @@
 import type { T } from './i18n';
 
-export type Chapter = { slug: string; title: T; line: T };
+/** kind 'system': trabajo transversal que se construyó dentro de cada flujo (no es una etapa final). */
+export type Chapter = { slug: string; title: T; line: T; kind?: 'flow' | 'system' };
 
 export type Project = {
   slug: string;
@@ -17,6 +18,9 @@ export type Project = {
 };
 
 // Solo hechos confirmados (CV de Sebastian y material de Figma). Sin métricas inventadas.
+export const flowsOf = (p: Project) => p.chapters.filter((c) => c.kind !== 'system');
+export const systemOf = (p: Project) => p.chapters.filter((c) => c.kind === 'system');
+
 export const featured: Project[] = [
   {
     slug: 'gentera',
@@ -30,8 +34,8 @@ export const featured: Project[] = [
       en: 'The mobile banking app of a microfinance bank',
     },
     summary: {
-      es: 'Lideré de punta a punta el diseño de 11 flujos de la nueva banca móvil de Compartamos en iOS y Android: inversiones, ahorro, recargas, pago de servicios, retiro sin tarjeta, seguridad, la arquitectura de navegación y el fortalecimiento del design system.',
-      en: 'I led the end-to-end design of 11 flows in Compartamos’ new mobile banking app on iOS and Android: investments, savings, top-ups, bill payments, cardless withdrawal, security, the navigation architecture and strengthening the design system.',
+      es: 'Lideré de punta a punta el diseño de 9 flujos de la nueva banca móvil de Compartamos en iOS y Android, de inversiones y ahorro a pagos, retiro sin tarjeta y seguridad, y en cada uno construí la arquitectura de navegación y fortalecí el design system del banco.',
+      en: 'I led the end-to-end design of 9 flows in Compartamos’ new mobile banking app on iOS and Android, from investments and savings to payments, cardless withdrawal and security, and in each one I built the navigation architecture and strengthened the bank’s design system.',
     },
     ready: true,
     hero: ['/work/gentera/inversiones/12-sim-resultado.webp', '/work/gentera/apartados/08-lista.webp', '/work/gentera/pago-de-servicios/09-enfoca.webp'],
@@ -45,8 +49,8 @@ export const featured: Project[] = [
       { slug: 'recompensas', title: { es: 'Recompensas', en: 'Rewards' }, line: { es: 'Puntos disponibles, su valor y el canje.', en: 'Available points, their value and redemption.' } },
       { slug: 'notificaciones', title: { es: 'Notificaciones push', en: 'Push notifications' }, line: { es: 'Avisos push, centro de notificaciones y preferencias.', en: 'Push alerts, notification center and preferences.' } },
       { slug: 'seguridad', title: { es: 'Seguridad', en: 'Security' }, line: { es: 'Red Wi-Fi no segura y dispositivos modificados.', en: 'Unsafe Wi-Fi networks and modified devices.' } },
-      { slug: 'arquitectura', title: { es: 'Arquitectura de navegación', en: 'Navigation architecture' }, line: { es: 'El menú lateral de todo el ecosistema y sus secciones.', en: 'The side menu for the whole app and its sections.' } },
-      { slug: 'design-system', title: { es: 'Design system', en: 'Design system' }, line: { es: 'Homologación de componentes y plantillas canónicas.', en: 'Aligned components and canonical templates.' } },
+      { slug: 'arquitectura', kind: 'system', title: { es: 'Arquitectura de navegación', en: 'Navigation architecture' }, line: { es: 'El menú lateral de todo el ecosistema y sus secciones.', en: 'The side menu for the whole app and its sections.' } },
+      { slug: 'design-system', kind: 'system', title: { es: 'Design system', en: 'Design system' }, line: { es: 'Homologación de componentes y plantillas canónicas.', en: 'Aligned components and canonical templates.' } },
     ],
   },
   {

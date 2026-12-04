@@ -33,6 +33,8 @@ export const ui = {
   featured: { es: 'Casos principales', en: 'Featured work' },
   more: { es: 'Más proyectos', en: 'More projects' },
   chapters: { es: 'capítulos', en: 'chapters' },
+  flows: { es: 'flujos', en: 'flows' },
+  plusSystem: { es: 'más arquitectura y design system en todos', en: 'plus architecture and design system across all' },
   readCase: { es: 'Ver el caso', en: 'View case study' },
   inProgress: { es: 'En construcción', en: 'In progress' },
   contactTitle: {
@@ -51,6 +53,11 @@ export const ui = {
     role: { es: 'Mi rol', en: 'My role' },
     summary: { es: 'En resumen', en: 'At a glance' },
     chaptersTitle: { es: 'Flujos que diseñé', en: 'Flows I designed' },
+    systemTitle: { es: 'En todos los flujos', en: 'Across every flow' },
+    systemText: {
+      es: 'La arquitectura de navegación y el design system no fueron una etapa al final: los construí flujo a flujo, en cada pantalla que diseñé.',
+      en: 'The navigation architecture and the design system weren’t a final phase: I built them flow by flow, in every screen I designed.',
+    },
     back: { es: 'Volver a casos', en: 'Back to work' },
     readChapter: { es: 'Ver capítulo', en: 'Read chapter' },
   },

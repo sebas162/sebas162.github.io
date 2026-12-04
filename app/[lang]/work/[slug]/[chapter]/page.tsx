@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { locales, ui, tr, type Locale } from '@/content/i18n';
-import { featured } from '@/content/projects';
+import { featured, flowsOf } from '@/content/projects';
 import { chapters, type Screen, type ScreenGroup } from '@/content/chapters';
 
 export const dynamicParams = false;
@@ -45,6 +45,14 @@ export default async function ChapterPage({
   if (!c || !p) notFound();
   const idx = p.chapters.findIndex((x) => x.slug === c.slug);
   const next = p.chapters[idx + 1];
+  const flows = flowsOf(p);
+  const fIdx = flows.findIndex((x) => x.slug === c.slug);
+  const label =
+    fIdx >= 0
+      ? lang === 'es'
+        ? `Flujo ${fIdx + 1} de ${flows.length}`
+        : `Flow ${fIdx + 1} of ${flows.length}`
+      : tr(ui.case.systemTitle, lang);
   const L = ui.chapter;
 
   return (
@@ -55,7 +63,7 @@ export default async function ChapterPage({
 
       <header className="chapter-hero">
         <p className="chapter-count">
-          {lang === 'es' ? `Capítulo ${idx + 1} de ${p.chapters.length}` : `Chapter ${idx + 1} of ${p.chapters.length}`}
+          {label}
         </p>
         <h1>{tr(c.title, lang)}</h1>
         <p className="tldr">{tr(c.tldr, lang)}</p>

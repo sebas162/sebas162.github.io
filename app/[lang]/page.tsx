@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ui, tr, type Locale } from '@/content/i18n';
-import { featured, more } from '@/content/projects';
+import { featured, more, flowsOf, systemOf } from '@/content/projects';
 import Route from './Route';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -32,11 +32,12 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
               </div>
               <p className="case-title">{tr(p.title, lang)}</p>
               <p className="case-summary">{tr(p.summary, lang)}</p>
-              <Route chapters={p.chapters} lang={lang} />
+              <Route chapters={flowsOf(p)} lang={lang} />
               <p className="case-foot">
-                {p.chapters.length > 0 && (
+                {flowsOf(p).length > 0 && (
                   <span>
-                    {p.chapters.length} {tr(ui.chapters, lang)}
+                    {flowsOf(p).length} {tr(ui.flows, lang)}
+                    {systemOf(p).length > 0 && `, ${tr(ui.plusSystem, lang)}`}
                   </span>
                 )}
                 {!p.ready && <span className="badge">{tr(ui.inProgress, lang)}</span>}

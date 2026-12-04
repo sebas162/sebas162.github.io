@@ -16,6 +16,10 @@ export const genteraArquitectura: ChapterContent = {
       es: 'La app concentra cuentas, créditos, inversiones, apartados, pagos, donaciones y beneficios. Todo lo que no es una operación diaria, como configuración, seguridad, ayuda e información legal, necesitaba un lugar claro.',
       en: 'The app brings together accounts, loans, investments, savings goals, payments, donations and benefits. Everything that isn’t a daily operation, such as settings, security, help and legal information, needed a clear home.',
     },
+    {
+      es: 'No fue una etapa al final: la arquitectura se fue construyendo flujo a flujo, y cada módulo nuevo encontró su lugar en ella.',
+      en: 'It wasn’t a final phase: the architecture was built flow by flow, and every new module found its place in it.',
+    },
   ],
   problem: {
     es: 'Ordenar decenas de funciones en una estructura que el cliente entienda a la primera y que los equipos de banca puedan seguir al sumar módulos nuevos.',
