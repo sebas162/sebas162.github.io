@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ui, tr, type Locale } from '@/content/i18n';
-import { featured, more, flowsOf, systemOf } from '@/content/projects';
+import { featured, flowsOf, systemOf } from '@/content/projects';
+import { shortProjects } from '@/content/short';
 import Route from './Route';
 
 export default async function Home({ params }: { params: Promise<{ lang: string }> }) {
@@ -48,10 +49,14 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
         <h2 className="more-title">{tr(ui.more, lang)}</h2>
         <ul className="more">
-          {more.map((m) => (
-            <li key={m.name}>
-              <span className="more-name">{m.name}</span>
-              <span className="more-line">{tr(m.line, lang)}</span>
+          {shortProjects.map((m) => (
+            <li key={m.slug}>
+              <Link href={`/${lang}/projects/${m.slug}/`} className="more-name">
+                {m.name}
+              </Link>
+              <span className="more-line">
+                {tr(m.title, lang)}, {m.year}
+              </span>
             </li>
           ))}
         </ul>

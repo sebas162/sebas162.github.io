@@ -697,3 +697,40 @@ main {
 .system-card:hover h3 {
   color: var(--route);
 }
+
+/* Short projects (Behance boards) */
+.highlights {
+  margin: 0;
+  padding-left: 1.1em;
+  display: grid;
+  gap: 8px;
+}
+
+.boards {
+  margin: 64px auto 0;
+  max-width: 980px;
+}
+
+.boards img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.boards img:first-child {
+  border-radius: 16px 16px 0 0;
+}
+
+.boards img:last-of-type {
+  border-radius: 0 0 16px 16px;
+}
+
+.boards-note {
+  color: var(--slate);
+  font-size: 0.85rem;
+  margin-top: 12px;
+}
+
+.more-name {
+  text-decoration: none;
+}

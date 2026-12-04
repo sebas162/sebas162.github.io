@@ -91,9 +91,3 @@ export const featured: Project[] = [
   },
 ];
 
-export const more: { name: string; line: T }[] = [
-  // Descripciones pendientes de confirmar con Sebastian al migrar Behance.
-  { name: 'You Ticket', line: { es: 'App móvil', en: 'Mobile app' } },
-  { name: 'App Camp', line: { es: 'App móvil', en: 'Mobile app' } },
-  { name: 'Mercado Libre', line: { es: 'Propuesta de diseño web', en: 'Web design proposal' } },
-];
