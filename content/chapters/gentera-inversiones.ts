@@ -31,8 +31,8 @@ export const genteraInversiones: ChapterContent = {
   slug: 'inversiones',
   title: { es: 'Inversiones', en: 'Investments' },
   tldr: {
-    es: 'Diseñé el flujo completo para que un cliente simule, contrate y administre una inversión desde la app, en iOS y Android, con todos sus errores y casos alternos resueltos.',
-    en: 'I designed the complete flow for a customer to simulate, open and manage an investment from the app, on iOS and Android, with every error and edge case resolved.',
+    es: 'Lideré de punta a punta el diseño del producto de inversiones de la nueva banca móvil de Compartamos: simulación, contratación y administración en iOS y Android, con cada escenario de error resuelto antes de llegar a desarrollo.',
+    en: 'I led the end-to-end design of the investments product in Compartamos’ new mobile banking app: simulation, opening and management on iOS and Android, with every error scenario resolved before it reached development.',
   },
   hero: [img('12-sim-resultado'), img('05-vencimiento'), img('08-exito')],
   context: [
@@ -51,51 +51,51 @@ export const genteraInversiones: ChapterContent = {
   },
   role: [
     {
-      es: 'Fui el diseñador UX/UI de este flujo de punta a punta, del mapeo al hand-off a desarrollo.',
-      en: 'I was the UX/UI designer for this flow end to end, from mapping to developer hand-off.',
+      es: 'Fui el único diseñador UX/UI de mi equipo y dueño del flujo de punta a punta: del mapeo de escenarios a la entrega a desarrollo.',
+      en: 'I was the only UX/UI designer on my squad and owned the flow end to end, from scenario mapping to developer hand-off.',
     },
     {
-      es: 'Trabajé con PO, scrum master, tech lead, desarrolladores iOS, Android y backend, QA, y con los equipos de design system y copy. El banco tenía 3 equipos de banca, cada uno con sus diseñadores.',
-      en: 'I worked with the PO, scrum master, tech lead, iOS, Android and backend developers, QA, and the design system and copy teams. The bank had 3 banking squads, each with its own designers.',
+      es: 'Coordiné el diseño con PO, scrum master, tech lead, desarrollo iOS, Android y backend, QA, y con los equipos de design system y copy, dentro de una operación de 3 equipos de banca con diseñadores en cada uno.',
+      en: 'I coordinated design with the PO, scrum master, tech lead, iOS, Android and backend engineering, QA, and the design system and copy teams, inside an organization of 3 banking squads with designers in each.',
     },
   ],
   process: [
     {
-      es: 'Mapeé el flujo completo con todas sus ramas: primera inversión, simulador, seguimiento, cambio de instrucción al vencimiento y cada error que podía devolver el sistema.',
-      en: 'I mapped the full flow with every branch: first investment, simulator, tracking, changing the maturity instruction and every error the system could return.',
+      es: 'Mapeé el flujo completo con todas sus ramas: primera inversión, simulador, seguimiento, cambio de instrucción al vencimiento y cada respuesta posible del sistema.',
+      en: 'I mapped the full flow with every branch: first investment, simulator, tracking, changing the maturity instruction and every possible system response.',
     },
     {
-      es: 'Diseñé cada pantalla en paralelo para iOS y Android con el design system del banco, y lo entregué a desarrollo.',
-      en: 'I designed every screen in parallel for iOS and Android using the bank’s design system, and handed it off to development.',
+      es: 'Trabajé en ciclos continuos con producto, desarrollo, backend y QA para descubrir y validar cada escenario, y diseñé cada pantalla en paralelo para iOS y Android sobre el design system del banco.',
+      en: 'I worked in continuous cycles with product, engineering, backend and QA to uncover and validate every scenario, and designed each screen in parallel for iOS and Android on the bank’s design system.',
     },
   ],
   decisions: [
     {
-      title: { es: 'Simular antes de comprometer dinero', en: 'Simulate before committing money' },
+      title: { es: 'Confianza antes del compromiso', en: 'Confidence before commitment' },
       text: {
-        es: 'Un simulador de 3 pasos muestra el rendimiento estimado por plazo y marca el plazo recomendado. El cliente compara opciones sin contratar nada.',
-        en: 'A 3-step simulator shows the estimated return for each term and flags the recommended one. Customers compare options without committing to anything.',
+        es: 'Separé la simulación de la contratación. El cliente compara el rendimiento por plazo, con un plazo recomendado, antes de mover un solo peso: así baja la barrera para quien invierte por primera vez.',
+        en: 'I separated simulating from investing. Customers compare the return for each term, with a recommended one, before moving a single peso, lowering the barrier for first-time investors.',
       },
     },
     {
-      title: { es: 'Decidir el vencimiento desde el inicio', en: 'Choose what happens at maturity up front' },
+      title: { es: 'El cliente tiene el control de su dinero', en: 'Customers stay in control of their money' },
       text: {
-        es: 'Al configurar la inversión el cliente elige qué pasa al vencer: reinvertir todo, retirar el rendimiento o recibir todo. Puede cambiarlo después desde el detalle de la inversión.',
-        en: 'While setting up, customers choose what happens at maturity: reinvest everything, withdraw the return or receive it all. They can change it later from the investment detail.',
+        es: 'La instrucción al vencimiento se decide al contratar (reinvertir todo, retirar el rendimiento o recibir todo) y se puede cambiar después desde el detalle de la inversión, sin salir de la app.',
+        en: 'The maturity instruction is chosen when investing (reinvest everything, withdraw the return or receive it all) and can be changed later from the investment detail, without leaving the app.',
       },
     },
     {
-      title: { es: 'Convertir la espera en aprendizaje', en: 'Turn the wait into learning' },
+      title: { es: 'La espera también comunica', en: 'The wait communicates too' },
       text: {
-        es: 'Mientras se valida el token y se genera la inversión, la pantalla muestra tips de inversión en lugar de un spinner vacío.',
-        en: 'While the token is validated and the investment is created, the screen shows investing tips instead of an empty spinner.',
+        es: 'Convertí la validación del token y la generación de la inversión en un momento de educación financiera, con tips de inversión en lugar de un spinner sin contexto.',
+        en: 'I turned token validation and investment creation into a moment of financial education, with investing tips instead of a spinner with no context.',
       },
     },
     {
-      title: { es: 'Cada error dice qué hacer', en: 'Every error says what to do next' },
+      title: { es: 'Cero callejones sin salida', en: 'No dead ends' },
       text: {
-        es: 'Ningún error es un callejón sin salida: cada uno ofrece una acción concreta, como reintentar, llamar a atención a clientes, ir a sucursal, abrir ajustes o abrir la cuenta necesaria.',
-        en: 'No error is a dead end: each one offers a concrete action, such as retrying, calling support, visiting a branch, opening settings or opening the required account.',
+        es: 'Con el equipo mapeamos cada respuesta del sistema, y diseñé una salida concreta para cada error: reintentar, contactar a atención a clientes, acudir a sucursal o habilitar permisos.',
+        en: 'With the team we mapped every system response, and I designed a concrete way forward for each error: retry, contact support, visit a branch or enable permissions.',
       },
     },
   ],
@@ -103,11 +103,10 @@ export const genteraInversiones: ChapterContent = {
     {
       title: { es: 'Descubrir y contratar', en: 'Discover and invest' },
       text: {
-        es: 'De la presentación del producto a la inversión confirmada, en pasos numerados que siempre dejan regresar.',
-        en: 'From the product intro to a confirmed investment, in numbered steps that always let you go back.',
+        es: 'De entender el producto a la inversión confirmada, en pasos numerados que siempre dejan regresar.',
+        en: 'From understanding the product to a confirmed investment, in numbered steps that always let you go back.',
       },
       screens: [
-        s('01-intro', 'Presentación del producto', 'Product intro'),
         s('03-como-funcionan', 'Cómo funcionan las inversiones', 'How investing works'),
         s('04-generar', 'Paso 1: revisar la inversión', 'Step 1: review the investment'),
         s('05-vencimiento', 'Paso 2: qué pasa al vencimiento', 'Step 2: what happens at maturity'),
@@ -147,11 +146,10 @@ export const genteraInversiones: ChapterContent = {
   edge: {
     title: { es: 'Errores y estados alternos', en: 'Errors and edge cases' },
     text: {
-      es: 'Diseñé 8 casos fuera del camino feliz, cada uno con una salida clara.',
-      en: 'I designed 8 cases off the happy path, each with a clear way forward.',
+      es: 'Diseñé 7 casos fuera del camino feliz, cada uno con una salida clara.',
+      en: 'I designed 7 cases off the happy path, each with a clear way forward.',
     },
     screens: [
-      s('37-sin-cuenta', 'Sin cuenta que permita invertir', 'No eligible account'),
       s('30-monto-minimo', 'Saldo menor al monto mínimo', 'Balance below the minimum'),
       s('31-timeout', 'La solicitud tardó demasiado', 'Request took too long'),
       s('32-no-permitida', 'Operación no permitida: atención a clientes', 'Not allowed: contact support'),
@@ -177,14 +175,14 @@ export const genteraInversiones: ChapterContent = {
       en: 'The new mobile banking app is still being built, so there are no usage metrics yet.',
     },
     {
-      es: 'El flujo quedó listo para desarrollo en ambas plataformas, con el camino feliz, el simulador, la administración y los 8 casos alternos resueltos.',
-      en: 'The flow was handed off ready for development on both platforms, with the happy path, the simulator, management and all 8 edge cases resolved.',
+      es: 'El flujo quedó listo para desarrollo en ambas plataformas, con el camino feliz, el simulador, la administración y los 7 casos alternos resueltos.',
+      en: 'The flow was handed off ready for development on both platforms, with the happy path, the simulator, management and all 7 edge cases resolved.',
     },
   ],
   learnings: [
     {
-      es: 'En un producto regulado, los casos de error son la mitad del diseño: definirlos temprano con backend evita sorpresas en desarrollo.',
-      en: 'In a regulated product, error cases are half the design: defining them early with backend avoids surprises during development.',
+      es: 'Validar todas las casuísticas con el equipo completo, de producto a QA, mejora el flujo de trabajo: los escenarios se descubren juntos, en trabajo continuo, y llegan resueltos a desarrollo.',
+      en: 'Validating every scenario with the whole team, from product to QA, improves how the team works: scenarios are uncovered together, continuously, and reach development already solved.',
     },
   ],
 };
