@@ -13,6 +13,7 @@ export type Project = {
   summary: T;
   chapters: Chapter[];
   ready: boolean;
+  hero?: string[];
 };
 
 // Solo hechos confirmados (CV de Sebastian y material de Figma). Sin métricas inventadas.
@@ -29,10 +30,11 @@ export const featured: Project[] = [
       en: 'The mobile banking app of a microfinance bank',
     },
     summary: {
-      es: 'Diseñé de punta a punta los flujos de inversiones, ahorro, recargas y pago de servicios, la arquitectura de navegación y piezas del design system de la app de banca móvil.',
-      en: 'I designed the investments, savings, top-up and bill-pay flows end to end, plus the navigation architecture and design system pieces of the mobile banking app.',
+      es: 'Lideré de punta a punta el diseño de 11 flujos de la nueva banca móvil de Compartamos en iOS y Android: inversiones, ahorro, recargas, pago de servicios, retiro sin tarjeta, seguridad, la arquitectura de navegación y el fortalecimiento del design system.',
+      en: 'I led the end-to-end design of 11 flows in Compartamos’ new mobile banking app on iOS and Android: investments, savings, top-ups, bill payments, cardless withdrawal, security, the navigation architecture and strengthening the design system.',
     },
-    ready: false,
+    ready: true,
+    hero: ['/work/gentera/inversiones/12-sim-resultado.webp', '/work/gentera/apartados/08-lista.webp', '/work/gentera/pago-de-servicios/09-enfoca.webp'],
     chapters: [
       { slug: 'inversiones', title: { es: 'Inversiones', en: 'Investments' }, line: { es: 'El flujo completo para invertir desde la app.', en: 'The complete flow to invest from the app.' } },
       { slug: 'apartados', title: { es: 'Apartados', en: 'Savings goals' }, line: { es: 'Crear, depositar, retirar, editar y eliminar una meta de ahorro.', en: 'Create, deposit, withdraw, edit and delete a savings goal.' } },
@@ -40,11 +42,11 @@ export const featured: Project[] = [
       { slug: 'pago-de-servicios', title: { es: 'Pago de servicios', en: 'Bill payments' }, line: { es: 'Catálogo de 30 servicios con captura por código de barras o manual.', en: 'A 30-biller catalog with barcode or manual entry.' } },
       { slug: 'historial', title: { es: 'Historial de movimientos', en: 'Transaction history' }, line: { es: 'Movimientos, estados de transferencia y estados vacíos.', en: 'Transactions, transfer states and empty states.' } },
       { slug: 'retiro-sin-tarjeta', title: { es: 'Retiro sin tarjeta', en: 'Cardless withdrawal' }, line: { es: 'Retirar efectivo sin la tarjeta física.', en: 'Withdraw cash without the physical card.' } },
-      { slug: 'recompensas', title: { es: 'Recompensas', en: 'Rewards' }, line: { es: 'Puntos disponibles, movimientos y cómo ganar puntos.', en: 'Available points, activity and how to earn.' } },
-      { slug: 'notificaciones', title: { es: 'Notificaciones push', en: 'Push notifications' }, line: { es: 'Avisos para inversiones, pagos, recargas y apartados.', en: 'Alerts for investments, payments, top-ups and savings.' } },
-      { slug: 'seguridad', title: { es: 'Seguridad', en: 'Security' }, line: { es: 'Dispositivo con jailbreak, red no segura y sesiones expiradas.', en: 'Jailbroken devices, unsafe networks and session timeouts.' } },
-      { slug: 'arquitectura', title: { es: 'Arquitectura de navegación', en: 'Navigation architecture' }, line: { es: 'El menú lateral de todo el ecosistema y flujos canónicos.', en: 'The side menu for the whole app and canonical flows.' } },
-      { slug: 'design-system', title: { es: 'Design system', en: 'Design system' }, line: { es: 'Homologación de cards y componentes entre diseño y desarrollo.', en: 'Aligning cards and components between design and engineering.' } },
+      { slug: 'recompensas', title: { es: 'Recompensas', en: 'Rewards' }, line: { es: 'Puntos disponibles, su valor y el canje.', en: 'Available points, their value and redemption.' } },
+      { slug: 'notificaciones', title: { es: 'Notificaciones push', en: 'Push notifications' }, line: { es: 'Avisos push, centro de notificaciones y preferencias.', en: 'Push alerts, notification center and preferences.' } },
+      { slug: 'seguridad', title: { es: 'Seguridad', en: 'Security' }, line: { es: 'Red Wi-Fi no segura y dispositivos modificados.', en: 'Unsafe Wi-Fi networks and modified devices.' } },
+      { slug: 'arquitectura', title: { es: 'Arquitectura de navegación', en: 'Navigation architecture' }, line: { es: 'El menú lateral de todo el ecosistema y sus secciones.', en: 'The side menu for the whole app and its sections.' } },
+      { slug: 'design-system', title: { es: 'Design system', en: 'Design system' }, line: { es: 'Homologación de componentes y plantillas canónicas.', en: 'Aligned components and canonical templates.' } },
     ],
   },
   {

@@ -1,31 +1,8 @@
-import type { T } from '../i18n';
+import { helpers, type ChapterContent } from './types';
 
-export type Screen = { src: string; alt: T; caption?: T };
-export type ScreenGroup = { title: T; text: T; screens: Screen[] };
-export type Decision = { title: T; text: T };
+const { img, s } = helpers('gentera', 'inversiones');
 
-export type ChapterContent = {
-  project: string;
-  slug: string;
-  title: T;
-  tldr: T;
-  hero: string[];
-  context: T[];
-  problem: T;
-  role: T[];
-  process: T[];
-  decisions: Decision[];
-  flow: ScreenGroup[];
-  edge: ScreenGroup;
-  platforms: { text: T; pairs: [Screen, Screen][] };
-  outcome: T[];
-  learnings: T[];
-};
-
-const img = (name: string) => `/work/gentera/inversiones/${name}.webp`;
-const s = (name: string, es: string, en: string): Screen => ({ src: img(name), alt: { es, en }, caption: { es, en } });
-
-// BORRADOR: decisiones y aprendizajes pendientes de validar con Sebastian.
+// Validado con Sebastian el 4 dic 2026.
 export const genteraInversiones: ChapterContent = {
   project: 'gentera',
   slug: 'inversiones',
@@ -187,4 +164,3 @@ export const genteraInversiones: ChapterContent = {
   ],
 };
 
-export const chapters = [genteraInversiones];

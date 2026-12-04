@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { locales, ui, tr, type Locale } from '@/content/i18n';
 import { featured } from '@/content/projects';
 import Route from '../../Route';
-import { chapters } from '@/content/chapters/gentera-inversiones';
+import { chapters } from '@/content/chapters';
 
 export const dynamicParams = false;
 
@@ -24,6 +24,14 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
         <h1>{p.name}</h1>
         <p className="case-lede">{tr(p.title, lang)}</p>
       </header>
+
+      {p.hero && (
+        <div className="hero-shots" aria-hidden="true">
+          {p.hero.map((src) => (
+            <img key={src} src={src} alt="" />
+          ))}
+        </div>
+      )}
 
       <dl className="spec">
         <div>

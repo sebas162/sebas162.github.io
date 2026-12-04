@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { locales, ui, tr, type Locale } from '@/content/i18n';
 import { featured } from '@/content/projects';
-import { chapters, type Screen, type ScreenGroup } from '@/content/chapters/gentera-inversiones';
+import { chapters, type Screen, type ScreenGroup } from '@/content/chapters';
 
 export const dynamicParams = false;
 
@@ -128,9 +128,10 @@ export default async function ChapterPage({
         {c.flow.map((g) => (
           <Group key={g.title.en} g={g} lang={lang} />
         ))}
-        <Group g={c.edge} lang={lang} />
+        {c.edge && <Group g={c.edge} lang={lang} />}
       </section>
 
+      {c.platforms && (
       <section className="platforms">
         <h2>{tr(L.platforms, lang)}</h2>
         <p>{tr(c.platforms.text, lang)}</p>
@@ -143,6 +144,7 @@ export default async function ChapterPage({
           ))}
         </div>
       </section>
+      )}
 
       <div className="prose-grid">
         <section>
@@ -162,7 +164,9 @@ export default async function ChapterPage({
       {next && (
         <nav className="next" aria-label={tr(L.next, lang)}>
           <span>{tr(L.next, lang)}</span>
-          <strong>{tr(next.title, lang)}</strong>
+          <Link href={`/${lang}/work/${p.slug}/${next.slug}/`}>
+            <strong>{tr(next.title, lang)}</strong>
+          </Link>
         </nav>
       )}
     </article>
