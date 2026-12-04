@@ -102,9 +102,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           <li>
             <a href="https://www.linkedin.com/in/juan-sebasti%C3%A1n-hern%C3%A1ndez-serna/">LinkedIn</a>
           </li>
-          <li>
-            <a href="https://www.behance.net/sebastihernand15">Behance</a>
-          </li>
         </ul>
       </section>
     </>
