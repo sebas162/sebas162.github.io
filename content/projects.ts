@@ -71,23 +71,5 @@ export const featured: Project[] = [
     ready: false,
     chapters: [],
   },
-  {
-    slug: 'hestezna',
-    name: 'Hestezna',
-    client: { es: 'Hestezna', en: 'Hestezna' },
-    period: { es: '2025 – hoy', en: '2025 – present' },
-    platforms: { es: 'Web y WhatsApp', en: 'Web and WhatsApp' },
-    role: { es: 'Product Design e IA', en: 'Product design and AI' },
-    title: {
-      es: 'Un CRM con un agente de IA que vende por WhatsApp',
-      en: 'A CRM with an AI agent that sells over WhatsApp',
-    },
-    summary: {
-      es: 'Diseño de punta a punta: flujos conversacionales del agente, pipeline de ventas y onboarding, llevados de Figma a producto funcional con desarrollo asistido por IA.',
-      en: 'End-to-end design of the agent’s conversation flows, sales pipeline and onboarding, taken from Figma to a working product with AI-assisted development.',
-    },
-    ready: false,
-    chapters: [],
-  },
 ];
 
