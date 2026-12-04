@@ -16,8 +16,8 @@ export const ui = {
   hero: {
     name: { es: 'Sebastian Hernández', en: 'Sebastian Hernández' },
     role: {
-      es: 'Senior Product Designer en Ciudad de México',
-      en: 'Senior Product Designer based in Mexico City',
+      es: 'Senior Product Designer',
+      en: 'Senior Product Designer',
     },
     statement: {
       es: 'Diseño productos de banca y aviación de punta a punta: del primer mapa de flujo al último estado de error.',
@@ -42,8 +42,8 @@ export const ui = {
     en: 'Want to build something together?',
   },
   contactBody: {
-    es: 'Disponible para roles de producto remotos o en Ciudad de México.',
-    en: 'Open to remote product roles or on-site in Mexico City.',
+    es: 'Disponible para roles de producto remotos, en cualquier país.',
+    en: 'Open to remote product roles, anywhere.',
   },
   footer: { es: 'Diseñado y construido por Sebastian Hernández.', en: 'Designed and built by Sebastian Hernández.' },
   case: {
