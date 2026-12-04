@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { locales, ui, tr, type Locale } from '@/content/i18n';
 import { featured } from '@/content/projects';
 import Route from '../../Route';
+import { chapters } from '@/content/chapters/gentera-inversiones';
 
 export const dynamicParams = false;
 
@@ -55,7 +56,13 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
           <ol className="chapter-list">
             {p.chapters.map((c) => (
               <li key={c.slug}>
-                <h3>{tr(c.title, lang)}</h3>
+                <h3>
+                  {chapters.some((x) => x.project === p.slug && x.slug === c.slug) ? (
+                    <Link href={`/${lang}/work/${p.slug}/${c.slug}/`}>{tr(c.title, lang)}</Link>
+                  ) : (
+                    tr(c.title, lang)
+                  )}
+                </h3>
                 <p>{tr(c.line, lang)}</p>
               </li>
             ))}

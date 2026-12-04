@@ -52,5 +52,18 @@ export const ui = {
     summary: { es: 'En resumen', en: 'At a glance' },
     chaptersTitle: { es: 'Flujos que diseñé', en: 'Flows I designed' },
     back: { es: 'Volver a casos', en: 'Back to work' },
+    readChapter: { es: 'Ver capítulo', en: 'Read chapter' },
+  },
+  chapter: {
+    context: { es: 'Contexto', en: 'Context' },
+    problem: { es: 'El problema', en: 'The problem' },
+    role: { es: 'Mi rol', en: 'My role' },
+    process: { es: 'Proceso', en: 'Process' },
+    decisions: { es: 'Decisiones clave', en: 'Key decisions' },
+    flow: { es: 'El flujo completo', en: 'The complete flow' },
+    platforms: { es: 'iOS y Android', en: 'iOS and Android' },
+    outcome: { es: 'Resultado', en: 'Outcome' },
+    learnings: { es: 'Aprendizajes', en: 'What I learned' },
+    next: { es: 'Siguiente capítulo', en: 'Next chapter' },
   },
 } satisfies Record<string, unknown>;
