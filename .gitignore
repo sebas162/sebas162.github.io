@@ -1,0 +1,8 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+# Nunca subir material fuente de clientes
+*.pdf
+*.fig
+_material/

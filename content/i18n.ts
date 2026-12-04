@@ -1,0 +1,56 @@
+export const locales = ['es', 'en'] as const;
+export type Locale = (typeof locales)[number];
+
+export type T = { es: string; en: string };
+
+export const tr = (value: T, lang: Locale) => value[lang];
+
+export const ui = {
+  nav: {
+    work: { es: 'Casos', en: 'Work' },
+    about: { es: 'Sobre mí', en: 'About' },
+    cv: { es: 'CV', en: 'Resume' },
+    contact: { es: 'Contacto', en: 'Contact' },
+  },
+  switchTo: { es: 'English', en: 'Español' },
+  hero: {
+    name: { es: 'Sebastian Hernández', en: 'Sebastian Hernández' },
+    role: {
+      es: 'Senior Product Designer en Ciudad de México',
+      en: 'Senior Product Designer based in Mexico City',
+    },
+    statement: {
+      es: 'Diseño productos de banca y aviación de punta a punta: del primer mapa de flujo al último estado de error.',
+      en: 'I design banking and travel products end to end, from the first flow map to the last error state.',
+    },
+  },
+  facts: [
+    { es: '8 años diseñando producto digital', en: '8 years designing digital products' },
+    { es: 'Banca, aviación, salud e industria', en: 'Banking, aviation, health and industry' },
+    { es: 'iOS, Android, tablet y web', en: 'iOS, Android, tablet and web' },
+    { es: 'Design systems y productos con IA', en: 'Design systems and AI products' },
+  ],
+  featured: { es: 'Casos principales', en: 'Featured work' },
+  more: { es: 'Más proyectos', en: 'More projects' },
+  chapters: { es: 'capítulos', en: 'chapters' },
+  readCase: { es: 'Ver el caso', en: 'View case study' },
+  inProgress: { es: 'En construcción', en: 'In progress' },
+  contactTitle: {
+    es: '¿Construimos algo juntos?',
+    en: 'Want to build something together?',
+  },
+  contactBody: {
+    es: 'Disponible para roles de producto remotos o en Ciudad de México.',
+    en: 'Open to remote product roles or on-site in Mexico City.',
+  },
+  footer: { es: 'Diseñado y construido por Sebastian Hernández.', en: 'Designed and built by Sebastian Hernández.' },
+  case: {
+    client: { es: 'Cliente', en: 'Client' },
+    period: { es: 'Periodo', en: 'Period' },
+    platforms: { es: 'Plataformas', en: 'Platforms' },
+    role: { es: 'Mi rol', en: 'My role' },
+    summary: { es: 'En resumen', en: 'At a glance' },
+    chaptersTitle: { es: 'Flujos que diseñé', en: 'Flows I designed' },
+    back: { es: 'Volver a casos', en: 'Back to work' },
+  },
+} satisfies Record<string, unknown>;
