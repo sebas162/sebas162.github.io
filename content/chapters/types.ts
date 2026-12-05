@@ -1,6 +1,6 @@
 import type { T } from '../i18n';
 
-export type Screen = { src: string; alt: T; caption?: T };
+export type Screen = { src: string; alt: T; caption?: T; wide?: boolean };
 export type ScreenGroup = { title: T; text: T; screens: Screen[] };
 export type Decision = { title: T; text: T };
 
@@ -18,6 +18,7 @@ export type ChapterContent = {
   flow: ScreenGroup[];
   edge?: ScreenGroup;
   platforms?: { text: T; pairs: [Screen, Screen][] };
+  platformsTitle?: T;
   outcome: T[];
   learnings: T[];
 };

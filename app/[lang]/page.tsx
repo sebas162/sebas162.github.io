@@ -38,7 +38,10 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 {flowsOf(p).length > 0 && (
                   <span>
                     {flowsOf(p).length} {tr(ui.flows, lang)}
-                    {systemOf(p).length > 0 && `, ${tr(ui.plusSystem, lang)}`}
+                    {systemOf(p).length > 0 &&
+                      `, ${lang === 'es' ? 'más' : 'plus'} ${systemOf(p)
+                        .map((c) => tr(c.title, lang).toLowerCase())
+                        .join(', ')} ${lang === 'es' ? 'en todos' : 'across all'}`}
                   </span>
                 )}
                 {!p.ready && <span className="badge">{tr(ui.inProgress, lang)}</span>}

@@ -60,7 +60,7 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
       {systemOf(p).length > 0 && (
         <section className="case-section">
           <h2>{tr(ui.case.systemTitle, lang)}</h2>
-          <p>{tr(ui.case.systemText, lang)}</p>
+          <p>{tr(p.systemText ?? ui.case.systemText, lang)}</p>
           <div className="system-cards">
             {systemOf(p).map((c) => (
               <Link key={c.slug} href={`/${lang}/work/${p.slug}/${c.slug}/`} className="system-card">

@@ -12,7 +12,7 @@ export function generateStaticParams() {
 
 function Shot({ s, lang }: { s: Screen; lang: Locale }) {
   return (
-    <figure className="shot">
+    <figure className={s.wide ? 'shot wide' : 'shot'}>
       <img src={s.src} alt={tr(s.alt, lang)} loading="lazy" />
       {s.caption && <figcaption>{tr(s.caption, lang)}</figcaption>}
     </figure>
@@ -141,7 +141,7 @@ export default async function ChapterPage({
 
       {c.platforms && (
       <section className="platforms">
-        <h2>{tr(L.platforms, lang)}</h2>
+        <h2>{tr(c.platformsTitle ?? L.platforms, lang)}</h2>
         <p>{tr(c.platforms.text, lang)}</p>
         <div className="pairs">
           {c.platforms.pairs.map(([a, b]) => (

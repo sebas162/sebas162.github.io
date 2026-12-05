@@ -9,6 +9,7 @@ import { genteraNotificaciones } from './gentera-notificaciones';
 import { genteraSeguridad } from './gentera-seguridad';
 import { genteraArquitectura } from './gentera-arquitectura';
 import { genteraDesignSystem } from './gentera-design-system';
+import { aeromexicoChapters } from './aeromexico';
 
 export type { ChapterContent, Screen, ScreenGroup } from './types';
 
@@ -24,4 +25,5 @@ export const chapters = [
   genteraSeguridad,
   genteraArquitectura,
   genteraDesignSystem,
+  ...aeromexicoChapters,
 ];

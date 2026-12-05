@@ -638,6 +638,10 @@ main {
   box-shadow: 0 0 0 1px var(--line);
 }
 
+.shot.wide {
+  width: 520px;
+}
+
 .shot figcaption {
   font-size: 0.85rem;
   color: var(--slate);
@@ -682,6 +686,9 @@ main {
 @media (max-width: 640px) {
   .shot {
     width: 168px;
+  }
+  .shot.wide {
+    width: 300px;
   }
   .pair {
     gap: 12px;

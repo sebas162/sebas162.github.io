@@ -15,6 +15,8 @@ export type Project = {
   chapters: Chapter[];
   ready: boolean;
   hero?: string[];
+  /** Texto propio para la sección "En todos los flujos" (si no, se usa el genérico). */
+  systemText?: T;
 };
 
 // Solo hechos confirmados (CV de Sebastian y material de Figma). Sin métricas inventadas.
@@ -58,18 +60,36 @@ export const featured: Project[] = [
     name: 'Aeroméxico',
     client: { es: 'Aeroméxico, vía Orion Innovation', en: 'Aeroméxico, via Orion Innovation' },
     period: { es: 'Ago 2023 – hoy', en: 'Aug 2023 – present' },
-    platforms: { es: 'Móvil, tablet y web', en: 'Mobile, tablet and web' },
+    platforms: { es: 'Escritorio, tablet y móvil', en: 'Desktop, tablet and mobile' },
     role: { es: 'Product Designer · Líder de proyecto UX', en: 'Product Designer · UX project lead' },
     title: {
-      es: 'Herramientas comerciales y productos digitales para una aerolínea',
-      en: 'Commercial tools and digital products for an airline',
+      es: 'El portal y las herramientas de una aerolínea para agencias de viaje',
+      en: 'An airline’s portal and tools for travel agencies',
     },
     summary: {
-      es: 'Lideré dashboards modulares para el área comercial que redujeron 30% el tiempo de consulta, y creé el design system de mi área sobre el sistema global de la marca.',
-      en: 'I led modular dashboards for the commercial team that cut lookup time by 30%, and built my area’s design system on top of the brand’s global system.',
+      es: 'Lideré el rebrand completo del sitio para agencias de viaje y diseñé desde cero, de punta a punta, todas sus herramientas en escritorio, tablet y móvil. Juntas redujeron 30% el tiempo de consulta de las agencias y aumentaron 37% la adopción, con más de 2,400 usuarios activos.',
+      en: 'I led the full rebrand of the travel agency site and designed all of its tools from scratch, end to end, on desktop, tablet and mobile. Together they cut agencies’ lookup time by 30% and raised adoption by 37%, with more than 2,400 active users.',
     },
-    ready: false,
-    chapters: [],
+    systemText: {
+      es: 'Los estados de error y el design system no fueron una etapa al final: los construí flujo a flujo, en cada herramienta que diseñé.',
+      en: 'Error states and the design system weren’t a final phase: I built them flow by flow, in every tool I designed.',
+    },
+    ready: true,
+    hero: ['/work/aeromexico/herramientas/01-catalogo.webp', '/work/aeromexico/asientos/05-seleccion.webp', '/work/aeromexico/herramientas/06-correccion-encontrado.webp'],
+    chapters: [
+      { slug: 'sitio-agencias', title: { es: 'Rebrand del sitio para agencias', en: 'Rebranding the agency site' }, line: { es: 'Home, navegación, secciones y correos con la nueva marca.', en: 'Home, navigation, sections and emails with the new brand.' } },
+      { slug: 'acceso', title: { es: 'Inicio de sesión y recuperación', en: 'Sign-in and recovery' }, line: { es: 'Acceso, código de verificación y ayuda.', en: 'Access, verification code and help.' } },
+      { slug: 'herramientas', title: { es: 'Herramientas para agencias', en: 'Tools for agencies' }, line: { es: 'Catálogo, corrección de nombre, equipaje, check-in y cotizaciones.', en: 'Catalog, name correction, baggage, check-in and quotes.' } },
+      { slug: 'waivers', title: { es: 'Waivers y cambio de nombre', en: 'Waivers and name changes' }, line: { es: 'Reporte de waivers y autorización con NIP.', en: 'Waivers report and PIN authorization.' } },
+      { slug: 'asientos', title: { es: 'Asientos y Corporate Priority', en: 'Seats and Corporate Priority' }, line: { es: 'Mapa por cabina, varios pasajeros y asientos preferentes.', en: 'Cabin map, several passengers and preferred seats.' } },
+      { slug: 'estatus-de-vuelo', title: { es: 'Estatus de vuelo', en: 'Flight status' }, line: { es: 'Consulta por número y fecha.', en: 'Lookup by number and date.' } },
+      { slug: 'aeroflow-trip', title: { es: 'AeroFlow Trip', en: 'AeroFlow Trip' }, line: { es: 'Envío de itinerarios por pasajero.', en: 'Itinerary delivery per passenger.' } },
+      { slug: 'usuarios', title: { es: 'Usuarios y grupos', en: 'Users and groups' }, line: { es: 'Altas, carga masiva, grupos y permisos.', en: 'Sign-ups, bulk upload, groups and permissions.' } },
+      { slug: 'chat-y-atencion', title: { es: 'Chat, encuestas y comunicados', en: 'Chat, surveys and announcements' }, line: { es: 'Global Sales Support y la encuesta en cada herramienta.', en: 'Global Sales Support and the in-tool survey.' } },
+      { slug: 'b2b-rifas', title: { es: 'Rifas en eventos B2B', en: 'B2B event raffles' }, line: { es: 'Registro con código de evento.', en: 'Sign-up with an event code.' } },
+      { slug: 'errores', kind: 'system', title: { es: 'Errores y estados alternos', en: 'Errors and alternate states' }, line: { es: 'Un mismo lenguaje de errores en todo el portal.', en: 'One error language across the portal.' } },
+      { slug: 'design-system', kind: 'system', title: { es: 'Design system del área', en: 'The area’s design system' }, line: { es: 'Color, tipografía, tokens y componentes.', en: 'Color, typography, tokens and components.' } },
+    ],
   },
 ];
 
