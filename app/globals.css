@@ -535,6 +535,30 @@ main {
   transform: translateY(-24px);
 }
 
+.hero-shots.wide {
+  gap: clamp(10px, 2vw, 24px);
+  padding: 56px clamp(16px, 3vw, 40px);
+}
+
+.hero-shots.wide img {
+  width: min(32%, 400px);
+  aspect-ratio: 16 / 11;
+  border-radius: 12px;
+}
+
+@media (max-width: 640px) {
+  .hero-shots.wide {
+    flex-direction: column;
+    align-items: center;
+  }
+  .hero-shots.wide img {
+    width: 92%;
+  }
+  .hero-shots.wide img:nth-child(2) {
+    transform: none;
+  }
+}
+
 .prose-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));

@@ -71,27 +71,27 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
           {lang === 'es' ? (
             <>
               <p>
-                Soy Senior Product Designer con 8 años de experiencia. Diseño productos digitales complejos de punta a
-                punta en banca, aviación, industria y salud: desde el primer mapa de flujo hasta el último estado de
-                error, en iOS, Android y web.
+                Soy Senior Product Designer con 8 años de experiencia y amplia trayectoria en banca, aviación, salud,
+                industria y SaaS. Diseño productos digitales complejos de punta a punta: desde el primer mapa de flujo
+                hasta el último estado de error, en web, tablet, iOS y Android.
               </p>
               <p>
                 Trabajo de cerca con producto, desarrollo, QA y negocio. Construyo la arquitectura y el design system
-                dentro de cada flujo, no al final. Hoy diseño para la banca móvil de Compartamos y para Aeroméxico, con
-                equipos remotos en México y Estados Unidos.
+                dentro de cada flujo, no al final. Hoy diseño el portal y las herramientas de Aeroméxico para agencias de
+                viaje, con equipos remotos en México y Estados Unidos.
               </p>
             </>
           ) : (
             <>
               <p>
-                I’m a Senior Product Designer with 8 years of experience. I design complex digital products end to end
-                in banking, aviation, industry and health: from the first flow map to the last error state, across iOS,
-                Android and web.
+                I’m a Senior Product Designer with 8 years of experience and a broad background in banking, aviation,
+                health, industry and SaaS. I design complex digital products end to end: from the first flow map to the
+                last error state, across web, tablet, iOS and Android.
               </p>
               <p>
                 I work closely with product, engineering, QA and business. I build the architecture and the design
-                system inside every flow, not at the end. Today I design for Compartamos’ mobile banking app and for
-                Aeroméxico, with remote teams in Mexico and the United States.
+                system inside every flow, not at the end. Today I design Aeroméxico’s portal and tools for travel
+                agencies, with remote teams in Mexico and the United States.
               </p>
             </>
           )}

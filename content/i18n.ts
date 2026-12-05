@@ -27,7 +27,7 @@ export const ui = {
   },
   facts: [
     { es: '8 años diseñando producto digital', en: '8 years designing digital products' },
-    { es: 'Banca, aviación, salud e industria', en: 'Banking, aviation, health and industry' },
+    { es: 'Banca, aviación, salud, industria y SaaS', en: 'Banking, aviation, health, industry and SaaS' },
     { es: 'iOS, Android, tablet y web', en: 'iOS, Android, tablet and web' },
     { es: 'Design systems y productos con IA', en: 'Design systems and AI products' },
   ],

@@ -17,6 +17,7 @@ export type Project = {
   hero?: string[];
   /** Texto propio para la sección "En todos los flujos" (si no, se usa el genérico). */
   systemText?: T;
+  heroWide?: boolean;
 };
 
 // Solo hechos confirmados (CV de Sebastian y material de Figma). Sin métricas inventadas.
@@ -75,7 +76,8 @@ export const featured: Project[] = [
       en: 'Error states and the design system weren’t a final phase: I built them flow by flow, in every tool I designed.',
     },
     ready: true,
-    hero: ['/work/aeromexico/herramientas/01-catalogo.webp', '/work/aeromexico/asientos/05-seleccion.webp', '/work/aeromexico/herramientas/06-correccion-encontrado.webp'],
+    heroWide: true,
+    hero: ['/work/aeromexico/herramientas/01-catalogo-d.webp', '/work/aeromexico/asientos/05-seleccion-d.webp', '/work/aeromexico/herramientas/06-correccion-encontrado-d.webp'],
     chapters: [
       { slug: 'sitio-agencias', title: { es: 'Rebrand del sitio para agencias', en: 'Rebranding the agency site' }, line: { es: 'Home, navegación, secciones y correos con la nueva marca.', en: 'Home, navigation, sections and emails with the new brand.' } },
       { slug: 'acceso', title: { es: 'Inicio de sesión y recuperación', en: 'Sign-in and recovery' }, line: { es: 'Acceso, código de verificación y ayuda.', en: 'Access, verification code and help.' } },

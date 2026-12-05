@@ -69,7 +69,7 @@ export default async function ChapterPage({
         <p className="tldr">{tr(c.tldr, lang)}</p>
       </header>
 
-      <div className="hero-shots" aria-hidden="true">
+      <div className={c.heroWide ? 'hero-shots wide' : 'hero-shots'} aria-hidden="true">
         {c.hero.map((src) => (
           <img key={src} src={src} alt="" />
         ))}

@@ -10,6 +10,8 @@ export type ChapterContent = {
   title: T;
   tldr: T;
   hero: string[];
+  /** true: capturas de escritorio (horizontales) en la portada del capítulo. */
+  heroWide?: boolean;
   context: T[];
   problem: T;
   role: T[];

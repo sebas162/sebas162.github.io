@@ -16,8 +16,8 @@ const am = {
     en: 'I ran design reviews with product and engineering to keep visual consistency and meet the brand’s standards.',
   },
   breakpoints: {
-    es: 'Cada pantalla se diseñó en tres tamaños: escritorio (1280 px), tablet (768 px) y móvil (320 px). Muchas agencias trabajan desde el escritorio, pero también consultan desde el celular.',
-    en: 'Every screen was designed in three sizes: desktop (1280 px), tablet (768 px) and mobile (320 px). Many agencies work from a desktop, but they also check things from their phones.',
+    es: 'Es una plataforma web: cada pantalla se diseñó primero para escritorio (1280 px) y después responsive en tablet (768 px) y móvil (320 px).',
+    en: 'It’s a web platform: every screen was designed first for desktop (1280 px) and then responsive for tablet (768 px) and mobile (320 px).',
   },
   testing: {
     es: 'Validé los flujos en pruebas de usabilidad con usuarios reales e iteré con base en métricas de uso y retroalimentación.',
@@ -33,21 +33,26 @@ const am = {
   },
 } satisfies Record<string, T>;
 
-const PT: T = { es: 'Escritorio y móvil', en: 'Desktop and mobile' };
-const ptText: T = {
-  es: 'La misma herramienta en escritorio y en móvil. Además de estas dos, cada pantalla tiene su versión tablet.',
-  en: 'The same tool on desktop and mobile. Besides these two, every screen also has a tablet version.',
+const PT: T = { es: 'Responsive: tablet y móvil', en: 'Responsive: tablet and mobile' };
+const rt: T = {
+  es: 'Es una plataforma web pensada para escritorio, pero cada pantalla también se diseñó responsive en tablet (768 px) y móvil (320 px).',
+  en: 'It’s a web platform designed for desktop, but every screen was also designed responsive for tablet (768 px) and mobile (320 px).',
 };
 
+/** s(): pantalla de escritorio (principal). m(): móvil. t(): tablet. */
 const mk = (slug: string) => {
-  const { img, s } = helpers('aeromexico', slug);
-  const w = (name: string, es: string, en: string): Screen => ({ ...s(name, es, en), wide: true });
-  return { img, s, w };
+  const { img, s: base } = helpers('aeromexico', slug);
+  const s = (name: string, es: string, en: string): Screen => ({ ...base(`${name}-d`, es, en), wide: true });
+  const m = (name: string, es: string, en: string): Screen => base(name, es, en);
+  const t = (name: string, es: string, en: string): Screen => base(`${name}-t`, es, en);
+  const w = (name: string, es: string, en: string): Screen => ({ ...base(name, es, en), wide: true });
+  const hero = (...names: string[]) => names.map((n) => img(`${n}-d`));
+  return { img, s, m, t, w, hero };
 };
 
 /* 1. Sitio para agencias (rebrand) */
 const sitio = (() => {
-  const { img, s, w } = mk('sitio-agencias');
+  const { s, m, t, hero } = mk('sitio-agencias');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'sitio-agencias',
@@ -56,7 +61,8 @@ const sitio = (() => {
       es: 'Lideré de punta a punta el rebrand completo del sitio de Trade Site: home, navegación, buscador, noticias, políticas, NDC y correos, en escritorio, tablet y móvil.',
       en: 'I led the full rebrand of the Trade Site website end to end: home, navigation, search, news, policies, NDC and emails, on desktop, tablet and mobile.',
     },
-    hero: [img('01-home'), img('02-menu'), img('05-ndc')],
+    hero: hero('01-home', '02-menu', '05-ndc'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -118,7 +124,6 @@ const sitio = (() => {
         text: { es: 'La entrada al portal y el menú en móvil.', en: 'The portal entry and the mobile menu.' },
         screens: [
           s('01-home', 'Home con noticias destacadas', 'Home with featured news'),
-          s('02-menu', 'Menú principal', 'Main menu'),
           s('03-idioma', 'Cambio de idioma y región', 'Language and region switch'),
           s('04-buscador', 'Buscador', 'Search'),
         ],
@@ -136,13 +141,10 @@ const sitio = (() => {
       },
     ],
     platforms: {
-      text: {
-        es: 'El home y las secciones en escritorio. Cada pantalla también tiene su versión tablet y móvil.',
-        en: 'The home and sections on desktop. Every screen also has tablet and mobile versions.',
-      },
+      text: rt,
       pairs: [
-        [w('d-home', 'Home en escritorio', 'Home on desktop'), s('01-home', 'Home en móvil', 'Home on mobile')],
-        [w('d-ndc', 'NDC en escritorio', 'NDC on desktop'), s('05-ndc', 'NDC en móvil', 'NDC on mobile')],
+        [t('01-home', 'Home en tablet', 'Home on tablet'), m('01-home', 'Home en móvil', 'Home on mobile')],
+        [t('05-ndc', 'NDC en tablet', 'NDC on tablet'), m('05-ndc', 'NDC en móvil', 'NDC on mobile')],
       ],
     },
     platformsTitle: PT,
@@ -164,7 +166,7 @@ const sitio = (() => {
 
 /* 2. Acceso */
 const acceso = (() => {
-  const { img, s, w } = mk('acceso');
+  const { s, m, t, hero } = mk('acceso');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'acceso',
@@ -173,7 +175,8 @@ const acceso = (() => {
       es: 'El acceso al portal: inicio de sesión, recuperación de contraseña con código y ayuda, con todos sus estados de validación.',
       en: 'Portal access: sign-in, password recovery with a code and help, with every validation state.',
     },
-    hero: [img('01-login'), img('06-codigo'), img('08-nueva')],
+    hero: hero('01-login', '06-codigo', '08-nueva'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -253,10 +256,10 @@ const acceso = (() => {
       ],
     },
     platforms: {
-      text: ptText,
+      text: rt,
       pairs: [
-        [w('d-login', 'Inicio de sesión en escritorio', 'Sign-in on desktop'), s('01-login', 'En móvil', 'On mobile')],
-        [w('d-login-error', 'Error en escritorio', 'Error on desktop'), s('04-login-error', 'En móvil', 'On mobile')],
+        [t('01-login', 'Inicio de sesión en tablet', 'Sign-in on tablet'), m('01-login', 'Inicio de sesión en móvil', 'Sign-in on mobile')],
+        [t('04-login-error', 'Error en tablet', 'Error on tablet'), m('04-login-error', 'Error en móvil', 'Error on mobile')],
       ],
     },
     platformsTitle: PT,
@@ -278,7 +281,7 @@ const acceso = (() => {
 
 /* 3. Herramientas */
 const herramientas = (() => {
-  const { img, s, w } = mk('herramientas');
+  const { s, m, t, hero } = mk('herramientas');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'herramientas',
@@ -287,7 +290,8 @@ const herramientas = (() => {
       es: 'Diseñé desde cero el catálogo de herramientas y cada herramienta operativa: corrección de nombre, equipaje, cancelación de check-in, estatus de boleto y solicitud de cotización errónea.',
       en: 'I designed the tool catalog and each operational tool from scratch: name correction, baggage, check-in cancellation, ticket status and incorrect quote requests.',
     },
-    hero: [img('01-catalogo'), img('06-correccion-encontrado'), img('11-equipaje-boletos')],
+    hero: hero('01-catalogo', '06-correccion-encontrado', '11-equipaje-boletos'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -393,10 +397,10 @@ const herramientas = (() => {
       ],
     },
     platforms: {
-      text: ptText,
+      text: rt,
       pairs: [
-        [w('d-catalogo', 'Catálogo en escritorio', 'Catalog on desktop'), s('01-catalogo', 'En móvil', 'On mobile')],
-        [w('d-correccion', 'Corrección de nombre en escritorio', 'Name correction on desktop'), s('06-correccion-encontrado', 'En móvil', 'On mobile')],
+        [t('01-catalogo', 'Catálogo en tablet', 'Catalog on tablet'), m('01-catalogo', 'Catálogo en móvil', 'Catalog on mobile')],
+        [t('06-correccion-encontrado', 'Corrección de nombre en tablet', 'Name correction on tablet'), m('06-correccion-encontrado', 'Corrección de nombre en móvil', 'Name correction on mobile')],
       ],
     },
     platformsTitle: PT,
@@ -408,7 +412,7 @@ const herramientas = (() => {
 
 /* 4. Waivers */
 const waivers = (() => {
-  const { img, s, w } = mk('waivers');
+  const { s, m, t, hero } = mk('waivers');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'waivers',
@@ -417,7 +421,8 @@ const waivers = (() => {
       es: 'El reporte de waivers y favores de la agencia, y el cambio de nombre que se autoriza con el NIP de waivers.',
       en: 'The agency’s waivers and favors report, and the name change authorized with the waiver PIN.',
     },
-    hero: [img('03-favors'), img('08-nip'), img('11-costo-waiver')],
+    hero: hero('03-favors', '08-nip', '11-costo-waiver'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -494,8 +499,11 @@ const waivers = (() => {
       ],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-reporte', 'Reporte en escritorio', 'Report on desktop'), s('03-favors', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('03-favors', 'Reporte en tablet', 'Report on tablet'), m('03-favors', 'Reporte en móvil', 'Report on mobile')],
+        [t('08-nip', 'NIP de waivers en tablet', 'Waiver PIN on tablet'), m('08-nip', 'NIP de waivers en móvil', 'Waiver PIN on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [am.impact],
@@ -511,7 +519,7 @@ const waivers = (() => {
 
 /* 5. Asientos */
 const asientos = (() => {
-  const { img, s, w } = mk('asientos');
+  const { s, m, t, hero } = mk('asientos');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'asientos',
@@ -520,7 +528,8 @@ const asientos = (() => {
       es: 'La asignación de asientos con mapa por cabina, varios pasajeros y segmentos, cobro con waiver, y Corporate Priority para asientos preferentes de clientes corporativos.',
       en: 'Seat assignment with a cabin map, several passengers and segments, waiver charges, and Corporate Priority for corporate clients’ preferred seats.',
     },
-    hero: [img('05-seleccion'), img('06-pasajeros'), img('09-confirmado')],
+    hero: hero('05-seleccion', '06-pasajeros', '09-confirmado'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -611,8 +620,11 @@ const asientos = (() => {
       ],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-mapa', 'Mapa en escritorio', 'Map on desktop'), s('05-seleccion', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('05-seleccion', 'Mapa de asientos en tablet', 'Seat map on tablet'), m('05-seleccion', 'Mapa de asientos en móvil', 'Seat map on mobile')],
+        [t('09-confirmado', 'Confirmación en tablet', 'Confirmation on tablet'), m('09-confirmado', 'Confirmación en móvil', 'Confirmation on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [am.impact],
@@ -628,7 +640,7 @@ const asientos = (() => {
 
 /* 6. Estatus de vuelo */
 const estatus = (() => {
-  const { img, s, w } = mk('estatus-de-vuelo');
+  const { s, m, t, hero } = mk('estatus-de-vuelo');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'estatus-de-vuelo',
@@ -637,7 +649,8 @@ const estatus = (() => {
       es: 'Consultar el estatus de un vuelo por número y fecha, con y sin sesión iniciada.',
       en: 'Check a flight’s status by number and date, signed in or not.',
     },
-    hero: [img('02-captura'), img('04-resultado'), img('05-error')],
+    hero: hero('02-captura', '04-resultado', '05-error'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -700,8 +713,11 @@ const estatus = (() => {
       screens: [s('05-error', 'Información inválida', 'Invalid information'), s('06-login', 'Error con sesión iniciada', 'Error when signed in')],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-resultado', 'Resultado en escritorio', 'Result on desktop'), s('04-resultado', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('04-resultado', 'Resultado en tablet', 'Result on tablet'), m('04-resultado', 'Resultado en móvil', 'Result on mobile')],
+        [t('05-error', 'Error en tablet', 'Error on tablet'), m('05-error', 'Error en móvil', 'Error on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [am.impact],
@@ -712,7 +728,7 @@ const estatus = (() => {
 
 /* 7. AeroFlow Trip */
 const aeroflow = (() => {
-  const { img, s, w } = mk('aeroflow-trip');
+  const { s, m, t, hero } = mk('aeroflow-trip');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'aeroflow-trip',
@@ -721,7 +737,8 @@ const aeroflow = (() => {
       es: 'Una herramienta para que la agencia solicite el envío del itinerario de vuelo a sus pasajeros, con correos adicionales e idioma por pasajero.',
       en: 'A tool for agencies to request sending the flight itinerary to their passengers, with extra emails and a language per passenger.',
     },
-    hero: [img('04-boletos'), img('05-correo'), img('07-misma-config')],
+    hero: hero('04-boletos', '05-correo', '07-misma-config'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -791,8 +808,11 @@ const aeroflow = (() => {
       ],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-correo', 'Configuración en escritorio', 'Setup on desktop'), s('05-correo', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('04-boletos', 'Boletos en tablet', 'Tickets on tablet'), m('04-boletos', 'Boletos en móvil', 'Tickets on mobile')],
+        [t('05-correo', 'Configuración de envío en tablet', 'Delivery setup on tablet'), m('05-correo', 'Configuración de envío en móvil', 'Delivery setup on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [am.impact],
@@ -808,7 +828,7 @@ const aeroflow = (() => {
 
 /* 8. Usuarios y grupos */
 const usuarios = (() => {
-  const { img, s, w } = mk('usuarios');
+  const { s, m, t, hero } = mk('usuarios');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'usuarios',
@@ -817,7 +837,8 @@ const usuarios = (() => {
       es: 'El panel donde la agencia administra a sus usuarios: altas individuales o masivas por archivo, edición, estatus, grupos con permisos y reporte de uso.',
       en: 'The panel where agencies manage their users: individual or bulk sign-ups by file, editing, status, permission groups and a usage report.',
     },
-    hero: [img('01-lista'), img('08-resultado'), img('14-nuevo-grupo')],
+    hero: hero('01-lista', '08-resultado', '14-nuevo-grupo'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -900,8 +921,11 @@ const usuarios = (() => {
       ],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-lista', 'Lista en escritorio', 'List on desktop'), s('01-lista', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('01-lista', 'Lista de usuarios en tablet', 'User list on tablet'), m('01-lista', 'Lista de usuarios en móvil', 'User list on mobile')],
+        [t('08-resultado', 'Carga masiva en tablet', 'Bulk upload on tablet'), m('08-resultado', 'Carga masiva en móvil', 'Bulk upload on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [am.impact],
@@ -917,7 +941,7 @@ const usuarios = (() => {
 
 /* 9. Chat y atención */
 const chat = (() => {
-  const { img, s, w } = mk('chat-y-atencion');
+  const { s, m, t, hero } = mk('chat-y-atencion');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'chat-y-atencion',
@@ -926,7 +950,8 @@ const chat = (() => {
       es: 'El chat con Global Sales Support, la encuesta dentro de cada herramienta y los comunicados a las agencias.',
       en: 'The chat with Global Sales Support, the in-tool survey and announcements to agencies.',
     },
-    hero: [img('04-gss'), img('07-conversacion'), img('10-util')],
+    hero: hero('04-gss', '07-conversacion', '10-util'),
+    heroWide: true,
     context: [
       am.product,
       {
@@ -1006,11 +1031,10 @@ const chat = (() => {
       screens: [s('02-iata-error', 'IATA no encontrado', 'IATA not found'), s('06-gss-error', 'Datos incompletos', 'Incomplete details')],
     },
     platforms: {
-      text: {
-        es: 'Un comunicado en escritorio. El chat y la encuesta también tienen versión de escritorio y tablet.',
-        en: 'An announcement on desktop. The chat and survey also have desktop and tablet versions.',
-      },
-      pairs: [[w('d-comunicado', 'Comunicado en escritorio', 'Announcement on desktop'), s('10-util', 'Encuesta en móvil', 'Survey on mobile')]],
+      text: rt,
+      pairs: [
+        [t('04-gss', 'Chat en tablet', 'Chat on tablet'), m('04-gss', 'Chat en móvil', 'Chat on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [
@@ -1031,7 +1055,7 @@ const chat = (() => {
 
 /* 10. B2B Rifas */
 const rifas = (() => {
-  const { img, s, w } = mk('b2b-rifas');
+  const { s, m, t, hero } = mk('b2b-rifas');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'b2b-rifas',
@@ -1040,7 +1064,8 @@ const rifas = (() => {
       es: 'Un registro rápido para que los asistentes a eventos comerciales de Aeroméxico participen en una rifa con un código de evento.',
       en: 'A quick sign-up so attendees of Aeroméxico’s sales events can enter a raffle with an event code.',
     },
-    hero: [img('01-codigo'), img('04-formulario'), img('06-registro')],
+    hero: hero('01-codigo', '04-formulario', '06-registro'),
+    heroWide: true,
     context: [
       {
         es: 'En sus eventos comerciales, Aeroméxico rifa premios entre los asistentes de las agencias.',
@@ -1094,8 +1119,11 @@ const rifas = (() => {
       screens: [s('07-codigo-error', 'Código inválido', 'Invalid code'), s('08-correo-error', 'Correo inválido', 'Invalid email')],
     },
     platforms: {
-      text: ptText,
-      pairs: [[w('d-formulario', 'Formulario en escritorio', 'Form on desktop'), s('04-formulario', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('01-codigo', 'Código en tablet', 'Code on tablet'), m('01-codigo', 'Código en móvil', 'Code on mobile')],
+        [t('04-formulario', 'Formulario en tablet', 'Form on tablet'), m('04-formulario', 'Formulario en móvil', 'Form on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [
@@ -1116,7 +1144,7 @@ const rifas = (() => {
 
 /* 11. Errores (transversal) */
 const errores = (() => {
-  const { img, s, w } = mk('errores');
+  const { s, m, t, hero } = mk('errores');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'errores',
@@ -1125,7 +1153,8 @@ const errores = (() => {
       es: 'Mantenimiento, sin conexión, perfiles sin permiso, inconsistencias y validaciones: los estados que diseñé en todas las herramientas.',
       en: 'Maintenance, no connection, profiles without permission, inconsistencies and validation: the states I designed across every tool.',
     },
-    hero: [img('01-mantenimiento-sitio'), img('07-inconsistencia'), img('05-perfil-invalido')],
+    hero: hero('01-mantenimiento-sitio', '07-inconsistencia', '05-perfil-invalido'),
+    heroWide: true,
     context: [
       {
         es: 'En herramientas operativas, los errores no son la excepción: reservas inválidas, perfiles sin permiso o servicios caídos pasan todos los días.',
@@ -1195,8 +1224,11 @@ const errores = (() => {
       },
     ],
     platforms: {
-      text: ptText,
-      pairs: [[w('d-mantenimiento', 'Mantenimiento en escritorio', 'Maintenance on desktop'), s('01-mantenimiento-sitio', 'En móvil', 'On mobile')]],
+      text: rt,
+      pairs: [
+        [t('01-mantenimiento-sitio', 'Mantenimiento en tablet', 'Maintenance on tablet'), m('01-mantenimiento-sitio', 'Mantenimiento en móvil', 'Maintenance on mobile')],
+        [t('07-inconsistencia', 'Inconsistencia en tablet', 'Inconsistency on tablet'), m('07-inconsistencia', 'Inconsistencia en móvil', 'Inconsistency on mobile')],
+      ],
     },
     platformsTitle: PT,
     outcome: [
@@ -1217,8 +1249,7 @@ const errores = (() => {
 
 /* 12. Design system (transversal) */
 const ds = (() => {
-  const { img, s } = mk('design-system');
-  const f = (name: string, es: string, en: string): Screen => ({ ...s(name, es, en), wide: true });
+  const { img, m: s, w: f } = mk('design-system');
   const c: ChapterContent = {
     project: 'aeromexico',
     slug: 'design-system',
@@ -1227,7 +1258,8 @@ const ds = (() => {
       es: 'Creé desde cero el design system de mi área sobre el sistema global de la marca: color, tipografía, tokens de texto y precios, y componentes.',
       en: 'I built my area’s design system from scratch on top of the brand’s global system: color, typography, text and price tokens, and components.',
     },
-    hero: [img('06-comp-2'), img('07-comp-3'), img('08-comp-4')],
+    hero: [img('01-color'), img('02-tipografia'), img('04-precios')],
+    heroWide: true,
     context: [
       {
         es: 'Con muchas herramientas nuevas y un rebrand en curso, el área necesitaba una base común para diseñar rápido y entregar a desarrollo sin ambigüedades.',

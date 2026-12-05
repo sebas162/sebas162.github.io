@@ -26,7 +26,7 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
       </header>
 
       {p.hero && (
-        <div className="hero-shots" aria-hidden="true">
+        <div className={p.heroWide ? 'hero-shots wide' : 'hero-shots'} aria-hidden="true">
           {p.hero.map((src) => (
             <img key={src} src={src} alt="" />
           ))}
