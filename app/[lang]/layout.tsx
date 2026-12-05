@@ -15,7 +15,18 @@ export async function generateMetadata({ params }: { params: Promise<{ lang: str
   return {
     title: `Sebastian Hernández · ${lang === 'es' ? 'Senior Product Designer' : 'Senior Product Designer'}`,
     description: tr(ui.hero.statement, lang),
-    alternates: { languages: { es: '/es/', en: '/en/' } },
+    metadataBase: new URL('https://sebas162.github.io'),
+    alternates: { canonical: `/${lang}/`, languages: { es: '/es/', en: '/en/' } },
+    openGraph: {
+      type: 'website',
+      url: `/${lang}/`,
+      siteName: 'Sebastian Hernández',
+      title: 'Sebastian Hernández · Senior Product Designer',
+      description: tr(ui.hero.statement, lang),
+      locale: lang === 'es' ? 'es_MX' : 'en_US',
+      images: [{ url: `/og-${lang}.png`, width: 1200, height: 630, alt: 'Sebastian Hernández · Senior Product Designer' }],
+    },
+    twitter: { card: 'summary_large_image', images: [`/og-${lang}.png`] },
   };
 }
 
