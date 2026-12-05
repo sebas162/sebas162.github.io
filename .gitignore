@@ -6,3 +6,7 @@ next-env.d.ts
 *.pdf
 *.fig
 _material/
+
+# CV público (sí se publica)
+!public/cv/
+!public/cv/*.pdf
