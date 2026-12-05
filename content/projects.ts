@@ -28,7 +28,7 @@ export const featured: Project[] = [
     client: { es: 'Gentera · Compartamos Banco, vía Multiplica', en: 'Gentera · Compartamos Banco, via Multiplica' },
     period: { es: 'Mar – Dic 2026', en: 'Mar – Dec 2026' },
     platforms: { es: 'iOS y Android', en: 'iOS and Android' },
-    role: { es: 'UX Designer', en: 'UX Designer' },
+    role: { es: 'Senior UX Designer', en: 'Senior UX Designer' },
     title: {
       es: 'La app de banca móvil de un banco de microfinanzas',
       en: 'The mobile banking app of a microfinance bank',
@@ -57,7 +57,7 @@ export const featured: Project[] = [
     slug: 'aeromexico',
     name: 'Aeroméxico',
     client: { es: 'Aeroméxico, vía Orion Innovation', en: 'Aeroméxico, via Orion Innovation' },
-    period: { es: 'Jul 2023 – hoy', en: 'Jul 2023 – present' },
+    period: { es: 'Ago 2023 – hoy', en: 'Aug 2023 – present' },
     platforms: { es: 'Móvil, tablet y web', en: 'Mobile, tablet and web' },
     role: { es: 'Product Designer · Líder de proyecto UX', en: 'Product Designer · UX project lead' },
     title: {
