@@ -88,10 +88,6 @@ export default async function ChapterPage({
           <dt>{tr(ui.case.role, lang)}</dt>
           <dd>{tr(p.role, lang)}</dd>
         </div>
-        <div>
-          <dt>{tr(ui.case.period, lang)}</dt>
-          <dd>{tr(p.period, lang)}</dd>
-        </div>
       </dl>
 
       <div className="prose-grid">

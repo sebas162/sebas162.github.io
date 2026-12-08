@@ -28,7 +28,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                   <Link href={`/${lang}/work/${p.slug}/`}>{p.name}</Link>
                 </h3>
                 <p className="case-meta">
-                  {tr(p.period, lang)}, {tr(p.platforms, lang)}
+                  {tr(p.platforms, lang)}
                 </p>
               </div>
               <p className="case-title">{tr(p.title, lang)}</p>

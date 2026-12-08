@@ -39,10 +39,6 @@ export default async function CasePage({ params }: { params: Promise<{ lang: str
           <dd>{tr(p.client, lang)}</dd>
         </div>
         <div>
-          <dt>{tr(ui.case.period, lang)}</dt>
-          <dd>{tr(p.period, lang)}</dd>
-        </div>
-        <div>
           <dt>{tr(ui.case.platforms, lang)}</dt>
           <dd>{tr(p.platforms, lang)}</dd>
         </div>
