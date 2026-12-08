@@ -58,7 +58,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
                 {m.name}
               </Link>
               <span className="more-line">
-                {tr(m.title, lang)}, {m.year}
+                {tr(m.title, lang)}
               </span>
             </li>
           ))}

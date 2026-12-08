@@ -33,10 +33,6 @@ export default async function ShortProjectPage({ params }: { params: Promise<{ l
           <dd>{tr(p.kind, lang)}</dd>
         </div>
         <div>
-          <dt>{es ? 'Año' : 'Year'}</dt>
-          <dd>{p.year}</dd>
-        </div>
-        <div>
           <dt>{tr(ui.case.platforms, lang)}</dt>
           <dd>{tr(p.platforms, lang)}</dd>
         </div>
